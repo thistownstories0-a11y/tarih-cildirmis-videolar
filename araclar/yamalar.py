@@ -53,4 +53,14 @@ if "ENGINE_FAST" not in t:
             size = (1080, 1920)''', 1)
     t = t.replace("if self.w == 540 else (20", "if self.w == 540 or self.fast else (20", 1)
     p.write_text(t)
+p = root / "engine" / "lighting" / "__init__.py"
+t = p.read_text()
+if '"firtina"' not in t:
+    t = t.replace('''    "alpine": ((-0.824, 0.557, -0.105), 0.0, 0.0),
+}''', '''    "alpine": ((-0.824, 0.557, -0.105), 0.0, 0.0),
+    "firtina": ((-0.35, 0.88, 0.3), 0.0, 0.62),
+    "col": ((-0.62, 0.74, 0.25), 0.42, 0.0),
+    "aksam": ((0.9, 0.12, -0.42), 1.0, 0.1),
+}''')
+    p.write_text(t)
 print("yamalar uygulandı")
