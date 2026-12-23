@@ -54,3 +54,13 @@ boat_large,boat_small,bottle,bottleLarge,cannon,cannonBall,cannonLarge,cannonMob
 - ses/wind.ogg, ses/fireplace.ogg (CC0, freesound: felix.blume, inchadney)
 - kenney/kenney_rpgaudio/Audio, kenney/kenney_impactsounds/Audio (CC0): kapı, ayak sesi, metal, kılıç, para, kitap…
 - ambientsounds/heavy-rain, forest-rain, stream, thunderstorm (CC BY — kullanılırsa açıklamaya kaynak yaz: freesound D W, Corsica_S, mystiscool, RHumphries)
+
+## Hayvanlar (hayvan.py) — shader'a `hayvan.PAINT_GLSL` ekle
+- `emu(m, t, p, yaw, kos, gaga, kizgin, boyun_don)`: koşan/gagalayan/kaşları çatık emu
+- `domuz(m, t, p, yaw, kos, kok, sok)`: yürüyen/eşeleyen/şaşıran domuz; sok=2 → X gözlü bayılma
+
+## Yeni kostümler
+avustralya (1930'lar haki şapka), shako (İngiliz 1850'ler), kepi (ABD 1850-60'lar), bikorn (amiral), sivri_migfer (Prusya), yuzbasi (Alman kasketi)
+
+## Not
+Kenney doğa paketindeki kaya, çalı, kütük ve tarla sırası modelleri sarı/turuncu görünüyor: kullanma. Ağaçlar (çam, okaliptüs) ve çadırlar sorunsuz.

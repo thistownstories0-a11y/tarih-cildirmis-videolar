@@ -220,3 +220,67 @@ DONEM = {
     "modern": [("driver", []), ("waiter", []), ("baker", []), ("mayor", []), ("owner", []), ("skier", [])],
 }
 YASAK_SADE = ("guest", "plain")  # aksesuarsız kullanılamaz
+
+
+def sivri_migfer(m, head, H, color=DARK):
+    """Prusya/Alman sivri miğferi (Pickelhaube, 1870-1916): siyah deri kubbe, altın sivri uç ve kartal plakası."""
+    m.ball(_at(head, H, 0, 0.4, 0), (0.47, 0.34, 0.5), color, R=H, n=20, m=12)
+    m.ball(_at(head, H, 0, 0.36, 0.34), (0.36, 0.03, 0.2), color, R=H @ tilt(0.2), n=16, m=6)   # ön siperlik
+    _lathe(m, head, H, [0.1, 0.09, 0.05, 0.005], [0.7, 0.76, 0.9, 1.02], GOLD)                 # sivri uç
+    m.ball(_at(head, H, 0, 0.5, 0.42), (0.14, 0.13, 0.04), GOLD, R=H @ tilt(-0.5), n=12, m=8)   # kartal plaka
+
+
+def yuzbasi(m, head, H):
+    """Alman yüzbaşı kasketi (1900'ler): koyu yeşil-gri, kırmızı bant, siyah siperlik."""
+    _lathe(m, head, H, [0.4, 0.43, 0.53, 0.01], [0.38, 0.5, 0.6, 0.64], DARK)
+    _lathe(m, head, H, [0.415, 0.425], [0.42, 0.5], RED)
+    m.ball(_at(head, H, 0, 0.42, 0.32), (0.32, 0.03, 0.22), DARK, R=H @ tilt(0.2), n=16, m=6)
+    m.ball(_at(head, H, 0, 0.55, 0.42), (0.05, 0.05, 0.02), GOLD, R=H, n=8, m=6)
+
+
+KATALOG.update({"sivri_migfer": sivri_migfer, "yuzbasi": yuzbasi})
+DONEM["alman1900"] = [("plain", ["sivri_migfer", "biyik"]), ("plain", ["yuzbasi", "biyik"]),
+                      ("plain", ["silindir", "biyik", "gozluk"]), ("bowler", ["biyik"])]
+
+
+def avustralya(m, head, H, color=66):
+    """Avustralya 'slouch hat' (1900-1945): geniş haki kenar, sol kenarı yukarı iğneli, koyu bant."""
+    m.ball(_at(head, H, 0.08, 0.42, 0), (0.8, 0.05, 0.66), color, R=H, n=24, m=8)
+    m.ball(_at(head, H, -0.6, 0.6, 0), (0.12, 0.26, 0.5), color, R=H @ roll(-1.2), n=12, m=8)   # iğneli kenar
+    m.ball(_at(head, H, 0, 0.64, 0), (0.37, 0.26, 0.34), color, R=H, n=18, m=10)
+    m.ball(_at(head, H, 0, 0.5, 0), (0.38, 0.06, 0.35), BROWN, R=H, n=18, m=6)
+    m.ball(_at(head, H, -0.62, 0.66, 0.05), (0.07, 0.07, 0.03), GOLD, R=H, n=8, m=6)              # güneş rozeti
+
+
+KATALOG["avustralya"] = avustralya
+DONEM["avustralya1930"] = [("plain", ["avustralya", "biyik"]), ("plain", ["avustralya"]), ("brim", [])]
+
+
+def shako(m, head, H, color=DARK, plume=RED):
+    """İngiliz piyade/deniz piyadesi şakosu (1850'ler): uzun silindirik, ön siperlik, tepede ponpon."""
+    _lathe(m, head, H, [0.42, 0.44, 0.47, 0.01], [0.38, 0.6, 0.98, 1.0], color)
+    _lathe(m, head, H, [0.43, 0.44], [0.42, 0.5], GOLD)
+    m.ball(_at(head, H, 0, 0.42, 0.34), (0.32, 0.03, 0.2), color, R=H @ tilt(0.25), n=16, m=6)
+    m.ball(_at(head, H, 0, 0.75, 0.44), (0.12, 0.14, 0.04), GOLD, R=H, n=10, m=8)
+    m.ball(_at(head, H, 0, 1.08, 0.0), (0.12, 0.12, 0.12), plume, R=H, n=10, m=8)
+
+
+def kepi(m, head, H, color=NAVY):
+    """1850-60'lar Amerikan ordu kepi: öne eğik yumuşak tepe, düz siperlik."""
+    _lathe(m, head, H, [0.42, 0.43, 0.38, 0.01], [0.38, 0.5, 0.72, 0.76], color)
+    m.ball(_at(head, H, 0, 0.7, -0.08), (0.36, 0.12, 0.3), color, R=H @ tilt(-0.35), n=14, m=8)
+    m.ball(_at(head, H, 0, 0.4, 0.34), (0.3, 0.03, 0.2), DARK, R=H @ tilt(0.25), n=14, m=6)
+    m.ball(_at(head, H, 0, 0.56, 0.42), (0.07, 0.06, 0.02), GOLD, R=H, n=8, m=6)
+
+
+def bikorn(m, head, H, color=DARK):
+    """Amiral/subay iki köşeli şapkası (bicorne), yanlamasına; altın şerit ve kokart."""
+    m.ball(_at(head, H, 0, 0.62, 0), (0.85, 0.3, 0.2), color, R=H, n=20, m=10)
+    m.ball(_at(head, H, 0, 0.5, 0), (0.45, 0.1, 0.38), color, R=H, n=16, m=6)
+    m.ball(_at(head, H, 0, 0.62, 0.17), (0.8, 0.05, 0.04), GOLD, R=H, n=16, m=4)
+    m.ball(_at(head, H, 0.2, 0.68, 0.2), (0.08, 0.08, 0.03), GOLD, R=H, n=10, m=6)
+
+
+KATALOG.update({"shako": shako, "kepi": kepi, "bikorn": bikorn})
+DONEM["1850ler"] = [("plain", ["shako", "biyik"]), ("plain", ["kepi", "sakal"]), ("plain", ["bikorn", "biyik"]),
+                    ("brim", ["sakal"])]
