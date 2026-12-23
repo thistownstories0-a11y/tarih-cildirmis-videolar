@@ -284,3 +284,77 @@ def bikorn(m, head, H, color=DARK):
 KATALOG.update({"shako": shako, "kepi": kepi, "bikorn": bikorn})
 DONEM["1850ler"] = [("plain", ["shako", "biyik"]), ("plain", ["kepi", "sakal"]), ("plain", ["bikorn", "biyik"]),
                     ("brim", ["sakal"])]
+
+
+def brodie(m, head, H, color=66):
+    """İngiliz/Polonya Brodie miğferi (II. Dünya Savaşı): yayvan tabak kenar, alçak kubbe."""
+    m.ball(_at(head, H, 0, 0.5, 0), (0.75, 0.05, 0.72), color, R=H, n=24, m=8)
+    m.ball(_at(head, H, 0, 0.52, 0), (0.42, 0.24, 0.42), color, R=H, n=18, m=10)
+    m.rod(_at(head, H, -0.38, 0.45, 0.05), _at(head, H, -0.36, -0.1, 0.18), 0.015, DARK, n=4)
+
+
+def bere_kep(m, head, H, color=66):
+    """WWII subay kasketi (haki), kahverengi siperlik, kartal rozet."""
+    _lathe(m, head, H, [0.4, 0.43, 0.55, 0.01], [0.38, 0.5, 0.6, 0.63], color)
+    m.ball(_at(head, H, 0, 0.42, 0.32), (0.32, 0.03, 0.22), BROWN, R=H @ tilt(0.2), n=16, m=6)
+    m.ball(_at(head, H, 0, 0.55, 0.42), (0.06, 0.07, 0.02), 13, R=H, n=8, m=6)
+
+
+KATALOG.update({"brodie": brodie, "bere_kep": bere_kep})
+DONEM["polonya1940"] = [("plain", ["brodie"]), ("plain", ["bere_kep", "biyik"])]
+
+
+def usanka(m, head, H, color=BROWN, fur=CREAM):
+    """Sovyet kürk şapka (uşanka): yuvarlak tepe, yukarı bağlı kulaklıklar, önde kırmızı yıldız."""
+    m.ball(_at(head, H, 0, 0.5, 0), (0.5, 0.3, 0.5), color, R=H, n=18, m=10)
+    _lathe(m, head, H, [0.5, 0.52, 0.5], [0.3, 0.42, 0.52], fur)
+    for d in (-1, 1):
+        m.ball(_at(head, H, d * 0.45, 0.55, 0), (0.12, 0.2, 0.3), fur, R=H, n=10, m=8)
+    m.ball(_at(head, H, 0, 0.45, 0.52), (0.08, 0.08, 0.03), RED, R=H, n=5, m=4)
+
+
+def sovyet_kep(m, head, H, color=66):
+    """Sovyet subay kasketi: haki tepe, kırmızı bant, siyah siperlik, kırmızı yıldız."""
+    _lathe(m, head, H, [0.4, 0.43, 0.56, 0.01], [0.38, 0.5, 0.6, 0.64], color)
+    _lathe(m, head, H, [0.415, 0.43], [0.42, 0.5], RED)
+    m.ball(_at(head, H, 0, 0.42, 0.32), (0.32, 0.03, 0.22), DARK, R=H @ tilt(0.2), n=16, m=6)
+    m.ball(_at(head, H, 0, 0.47, 0.43), (0.07, 0.07, 0.02), RED, R=H, n=5, m=4)
+
+
+KATALOG.update({"usanka": usanka, "sovyet_kep": sovyet_kep})
+DONEM["sovyet1980"] = [("plain", ["sovyet_kep", "biyik"]), ("plain", ["usanka"]), ("plain", ["gozluk"])]
+
+
+def gaz_maskesi(m, head, H, color=STEEL):
+    """1910'lar gaz maskesi: yüzü kaplayan deri maske, iki yuvarlak cam, öne çıkan filtre."""
+    m.ball(_at(head, H, 0, -0.05, 0.3), (0.5, 0.45, 0.32), DARK, R=H, n=18, m=10)
+    for d in (-1, 1):
+        m.ball(_at(head, H, d * 0.2, 0.08, 0.58), (0.13, 0.13, 0.05), 34, R=H, n=12, m=6)
+        m.ball(_at(head, H, d * 0.2, 0.08, 0.565), (0.16, 0.16, 0.05), 48, R=H, n=12, m=6)
+    m.ball(_at(head, H, 0, -0.32, 0.62), (0.17, 0.17, 0.22), color, R=H, n=12, m=8)
+
+
+def genis_sapka(m, head, H, color=NAVY, flower=RED):
+    """Edwardian dönem geniş kenarlı kadın şapkası, üstünde çiçek."""
+    m.ball(_at(head, H, 0, 0.42, 0), (0.95, 0.06, 0.95), color, R=H, n=24, m=6)
+    m.ball(_at(head, H, 0, 0.6, 0), (0.45, 0.24, 0.45), color, R=H, n=18, m=8)
+    for i in range(3):
+        m.ball(_at(head, H, 0.3 + 0.1 * i, 0.7, 0.2 - 0.12 * i), (0.13, 0.11, 0.13), flower, R=H, n=8, m=6)
+
+
+def hasir_sapka(m, head, H, color=57, band=DARK):
+    """Hasır 'boater' şapka: düz tepe, düz kenar, koyu bant."""
+    m.ball(_at(head, H, 0, 0.42, 0), (0.72, 0.04, 0.72), color, R=H, n=22, m=4)
+    _lathe(m, head, H, [0.46, 0.46, 0.0], [0.42, 0.66, 0.67], color)
+    _lathe(m, head, H, [0.47, 0.47], [0.45, 0.55], band)
+
+
+def okul_basortusu(m, head, H, color=WHITE):
+    """Okul üniformasıyla takılan sade beyaz başörtüsü (arkadan bağlı)."""
+    m.ball(_at(head, H, 0, 0.18, -0.06), (0.55, 0.55, 0.55), color, R=H, n=18, m=10)
+    m.ball(_at(head, H, 0, -0.1, -0.45), (0.2, 0.25, 0.14), color, R=H, n=10, m=6)
+
+
+KATALOG.update({"gaz_maskesi": gaz_maskesi, "genis_sapka": genis_sapka, "hasir_sapka": hasir_sapka,
+                "okul_basortusu": okul_basortusu})
+DONEM["1910lar"] = [("plain", ["hasir_sapka", "biyik"]), ("plain", ["genis_sapka"]), ("plain", ["silindir", "sakal"])]
