@@ -358,3 +358,34 @@ def okul_basortusu(m, head, H, color=WHITE):
 KATALOG.update({"gaz_maskesi": gaz_maskesi, "genis_sapka": genis_sapka, "hasir_sapka": hasir_sapka,
                 "okul_basortusu": okul_basortusu})
 DONEM["1910lar"] = [("plain", ["hasir_sapka", "biyik"]), ("plain", ["genis_sapka"]), ("plain", ["silindir", "sakal"])]
+
+
+def tricorn(m, head, H, color=DARK, trim=GOLD):
+    """1700'ler üç köşeli şapka (tricorne): yuvarlak tepe, üç yandan kalkık kenar, sırma kenar."""
+    m.ball(_at(head, H, 0, 0.56, 0), (0.44, 0.3, 0.44), color, R=H, n=18, m=10)
+    for i in range(3):
+        a = i * 2 * pi / 3
+        R = H @ rot(a)
+        m.box(_at(head, H, 0.5 * sin(a), 0.56, 0.5 * cos(a)), (0.98, 0.34, 0.05), color, R=R @ tilt(-0.75))
+        m.rod(_at(head, H, 0.62 * sin(a) - 0.45 * cos(a), 0.68, 0.62 * cos(a) + 0.45 * sin(a)),
+              _at(head, H, 0.62 * sin(a) + 0.45 * cos(a), 0.68, 0.62 * cos(a) - 0.45 * sin(a)), 0.025, trim, n=4)
+
+
+def peruk(m, head, H, color=WHITE):
+    """1700'ler beyaz peruk: yanlarda bukleler, arkada kurdeleli at kuyruğu."""
+    for d in (-1, 1):
+        for k in range(2):
+            m.ball(_at(head, H, d * 0.5, 0.1 - 0.2 * k, -0.05), (0.13, 0.12, 0.2), color, R=H, n=10, m=6)
+    m.ball(_at(head, H, 0, -0.15, -0.55), (0.12, 0.3, 0.12), color, R=H, n=8, m=6)
+    m.ball(_at(head, H, 0, 0.08, -0.5), (0.12, 0.08, 0.06), DARK, R=H, n=8, m=4)
+
+
+def madenci_kask(m, head, H, color=DARK):
+    """1700'ler sonu madenci başlığı: keçe kep, önünde mum lambası."""
+    _lathe(m, head, H, [0.46, 0.47, 0.4, 0.01], [0.4, 0.55, 0.72, 0.76], color)
+    m.ball(_at(head, H, 0, 0.5, 0.48), (0.08, 0.12, 0.08), CREAM, R=H, n=8, m=6)
+    m.ball(_at(head, H, 0, 0.66, 0.5), (0.05, 0.08, 0.05), GOLD, R=H, n=6, m=4)
+
+
+KATALOG.update({"tricorn": tricorn, "peruk": peruk, "madenci_kask": madenci_kask})
+DONEM["1790lar"] = [("plain", ["tricorn", "peruk"]), ("plain", ["tricorn"]), ("plain", ["madenci_kask"])]
